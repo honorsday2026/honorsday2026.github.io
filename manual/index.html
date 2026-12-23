@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아너스데이 원격 연결 매뉴얼</title>
+<meta name="claude:search" content="Step-by-step remote connection manual for meeting room facilitators, in Korean and English. Walks through connecting a laptop to a TV by HDMI, showing a YouTube live stream and Flitto subtitles, joining Zoom with the required display name, turning the camera on and keeping audio off, the group greeting, and speaking without audio howling. A clean wide desktop guide with illustrated mock screens of each Zoom step, a side table of contents and a language switch.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* Layout idea: wide desktop manual. Sticky contents rail on the left; each step is a row with the instruction on the left and a mock screen on the right. Amber marks the thing to click, blue is the page accent. */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --line:#dde2e8; --ink:#171a1f; --muted:#5b6471;
+  --accent:#1d5bd6; --accent-soft:#e8effc;
+  --mark:#f59f00; --mark-ink:#a86200; --mark-soft:#fff4d9;
+  --on:#12804a; --on-bg:#e2f5ea; --off-bg:#eceff3; --warn:#d42a3a; --warn-soft:#fdecee;
+  --screen:#eef1f5;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#101215; --surface:#191c21; --line:#2c3138; --ink:#eef0f3; --muted:#9aa3af;
+    --accent:#7aa7ff; --accent-soft:#1a2740;
+    --mark:#ffb020; --mark-ink:#ffc45c; --mark-soft:#33270d;
+    --on:#6fd39a; --on-bg:#143022; --off-bg:#262a31; --warn:#ff7b86; --warn-soft:#3a171b;
+    --screen:#0d0f12; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101215; --surface:#191c21; --line:#2c3138; --ink:#eef0f3; --muted:#9aa3af;
+  --accent:#7aa7ff; --accent-soft:#1a2740;
+  --mark:#ffb020; --mark-ink:#ffc45c; --mark-soft:#33270d;
+  --on:#6fd39a; --on-bg:#143022; --off-bg:#262a31; --warn:#ff7b86; --warn-soft:#3a171b;
+  --screen:#0d0f12; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+p{margin:0}
+kbd{display:inline-block;padding:0 7px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;background:var(--surface);font-family:inherit;font-size:.88em;font-weight:700;white-space:nowrap}
+
+.top{background:var(--surface);border-bottom:1px solid var(--line)}
+.top .in{max-width:1240px;margin:0 auto;padding:22px 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.top h1{margin:0;font-size:1.7rem;line-height:1.25;font-weight:800;letter-spacing:-.01em}
+.top p{color:var(--muted);margin-top:4px}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
+.lang button{border:0;background:transparent;padding:6px 14px;font-size:.9rem;font-weight:600;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--accent);color:#fff}
+
+.page{max-width:1240px;margin:0 auto;padding:24px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;align-items:start}
+nav.toc{position:sticky;top:16px;display:flex;flex-direction:column;gap:2px}
+nav.toc b{font-size:.8rem;color:var(--muted);padding:0 10px 6px}
+nav.toc button{border:0;background:transparent;text-align:left;padding:7px 10px;border-radius:8px;cursor:pointer;font-size:.95rem;color:var(--muted);font-weight:600}
+nav.toc button:hover{background:var(--accent-soft);color:var(--accent)}
+main{display:flex;flex-direction:column;gap:44px;min-width:0}
+section{display:flex;flex-direction:column;gap:16px;scroll-margin-top:16px}
+h2{margin:0;font-size:1.45rem;font-weight:800;line-height:1.3;letter-spacing:-.01em;display:flex;align-items:baseline;gap:10px}
+h2 .part{font-size:.8rem;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:2px 8px;white-space:nowrap;transform:translateY(-2px)}
+h3{margin:0;font-size:1.05rem;font-weight:700}
+.lead{color:var(--muted);max-width:46em}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tool{display:flex;flex-direction:column;gap:6px}
+.tool b{font-size:1.1rem}
+.tool p{color:var(--muted);font-size:.95rem}
+.tag{align-self:flex-start;margin-top:auto;padding:1px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:.8rem;font-weight:700}
+.rules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;counter-reset:r}
+.rules li{counter-increment:r;display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;background:var(--mark-soft);border:1px solid var(--mark);border-radius:12px;padding:12px 14px;font-weight:700}
+.rules li::before{content:counter(r);display:grid;place-items:center;width:1.8em;height:1.8em;border-radius:50%;background:var(--mark);color:#241700;font-variant-numeric:tabular-nums}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.flow li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-weight:700;font-size:.95rem;min-width:0}
+.flow li span{display:block;font-size:.78rem;font-weight:800;color:var(--accent)}
+
+/* step rows */
+.steps{display:flex;flex-direction:column;gap:14px;counter-reset:s}
+.step{counter-increment:s;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.step.text{grid-template-columns:1fr}
+.step .say{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+.step .say::before{content:counter(s);display:grid;place-items:center;width:2.1em;height:2.1em;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-variant-numeric:tabular-nums}
+.step .say>div{display:flex;flex-direction:column;gap:8px;min-width:0}
+.step h3{padding-top:.25em}
+.step ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px}
+.note{color:var(--muted);font-size:.92rem}
+.type{display:inline-block;font-weight:800;background:var(--mark-soft);border:1px dashed var(--mark);border-radius:6px;padding:0 8px}
+
+table.rule{width:100%;border-collapse:collapse;font-size:.95rem}
+table.rule th,table.rule td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+table.rule th{background:var(--mark-soft);font-weight:800}
+table.rule td.ex{font-weight:700}
+
+/* mock screens: fixed colours so they look like the real windows in both themes */
+.shot{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;color:#1b1f24;font-size:13px;line-height:1.45;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.shot .chrome{display:flex;align-items:center;gap:10px;padding:7px 12px;background:#e9edf2;border-bottom:1px solid #d5dbe3;font-size:12px;color:#5b6471}
+.shot .chrome i{width:9px;height:9px;border-radius:50%;background:#c3cad4;display:inline-block}
+.shot .chrome .url{flex:1;background:#fff;border-radius:999px;padding:2px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot .chrome .ttl{flex:1;font-weight:700;color:#3a424d}
+.shot .body{padding:22px 18px;background:#f4f6f9;display:flex;flex-direction:column;align-items:center;gap:14px}
+.shot.dark{background:#1b1d21;color:#e9ebee}
+.shot.dark .chrome{background:#2a2d33;border-color:#3a3e46;color:#b9bec7}
+.shot.dark .chrome .ttl{color:#e9ebee}
+.shot.dark .body{background:#101114}
+.dlg{width:100%;max-width:340px;background:#fff;color:#1b1f24;border:1px solid #d5dbe3;border-radius:10px;box-shadow:0 8px 22px rgba(0,0,0,.16);padding:16px;display:flex;flex-direction:column;gap:12px}
+.dlg .hd{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14px}
+.dlg .acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.dlg .col{display:flex;flex-direction:column;gap:8px;align-items:stretch;text-align:center}
+.btn{display:inline-block;padding:7px 14px;border-radius:8px;border:1px solid #c5ccd6;background:#fff;color:#1b1f24;font-weight:700;font-size:13px;text-align:center}
+.btn.pri{background:#0b5cff;border-color:#0b5cff;color:#fff}
+.x{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;font-weight:800;color:#5b6471}
+.field{border:1px solid #9aa5b3;border-radius:8px;padding:8px 10px;font-weight:700;background:#fff;font-size:14px}
+.preview{height:96px;border-radius:8px;background:#23262b;display:grid;place-items:center}
+.preview svg,.tile svg.ppl{width:150px;height:70px;stroke:#cfd4db;fill:none;stroke-width:1.8;stroke-linecap:round}
+.hit{position:relative;outline:3px solid var(--mark);outline-offset:3px;border-radius:8px}
+.tip{position:absolute;top:-13px;right:-12px;background:var(--mark);color:#241700;font-size:11px;font-weight:800;border-radius:999px;padding:0 8px;line-height:18px;white-space:nowrap;z-index:1}
+.tip.no{background:#d42a3a;color:#fff;top:auto;bottom:-13px}
+.tile svg.ppl{margin-bottom:22px;height:56px}
+.hit.no{outline-color:#d42a3a}
+
+.tile{width:100%;height:120px;border-radius:8px;background:#23262b;position:relative;display:grid;place-items:center;color:#e9ebee;font-weight:700}
+.tile .nm{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.6);border-radius:5px;padding:1px 8px;font-size:12px;font-weight:600}
+.zbar{width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:6px;background:#1b1d21;color:#e9ebee;padding:16px 12px 8px}
+.zbar .grp{display:flex;gap:4px;align-items:flex-end}
+.zi{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;min-width:58px;padding:5px 6px;border-radius:8px;white-space:nowrap}
+.zi svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.zi svg .sl{stroke:#ff5a5f;stroke-width:2.2}
+.zi.off{color:#ffb3b5}
+.zi.dim{opacity:.4}
+.car{position:relative;align-self:flex-start;margin:6px 6px 0 -4px;font-size:12px;font-weight:800;padding:0 4px;border-radius:5px;color:#b9bec7}
+.leave{background:#e02d3c;color:#fff;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:700;margin-bottom:6px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pair .cap{font-size:.85rem;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.menu{background:#fff;color:#1b1f24;border:1px solid #d5dbe3;border-radius:8px;box-shadow:0 8px 22px rgba(0,0,0,.2);padding:6px;display:flex;flex-direction:column;gap:2px;min-width:200px}
+.menu span{padding:5px 10px;border-radius:6px;font-size:13px}
+.menu .mhit{font-weight:800}
+.plist{width:100%;max-width:360px;background:#fff;border:1px solid #d5dbe3;border-radius:10px;overflow:visible}
+.plist .ph{padding:8px 12px;font-weight:800;border-bottom:1px solid #e3e7ec}
+.plist .pr{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid #eef1f4}
+.plist .pr:last-child{border-bottom:0}
+.plist .av{width:24px;height:24px;border-radius:6px;background:#c9d3e0;flex:none}
+.plist .pn{flex:1;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plist .pr.dimrow{color:#8b94a1}
+.winp{width:230px;background:#22252b;color:#e9ebee;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.winp b{font-size:12px;color:#b9bec7;letter-spacing:.06em}
+.winp span{padding:8px 10px;border-radius:7px;background:#2e3239;font-size:13px}
+.winp span.pick{background:#0b5cff;font-weight:800}
+.ytbar{width:100%;max-width:380px;background:#111;color:#fff;border-radius:8px;padding:10px 12px;display:flex;align-items:center;gap:14px;font-size:12px}
+.ytbar svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ytbar .live{color:#ff5a5f;font-weight:800}
+.ytbar .sp{flex:1}
+
+.pill{flex:none;padding:1px 10px;border-radius:999px;font-size:.8rem;font-weight:800;letter-spacing:.04em}
+.pill.on{background:var(--on-bg);color:var(--on)}
+.pill.off{background:var(--off-bg);color:var(--muted)}
+.checks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.checks li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;background:var(--on-bg);border-radius:12px;padding:12px 14px}
+.checks li::before{content:"✓";font-weight:800;color:var(--on)}
+.checks b{display:block}
+.checks span{font-size:.92rem;color:var(--muted)}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.scroll{overflow-x:auto}
+.fig{display:block;width:100%;height:auto;color:var(--ink)}
+.fig text{font-family:var(--font);font-size:13px;fill:currentColor}
+.fig .b{font-weight:700;font-size:14px}
+.fig .m{fill:var(--muted)}
+.fig .g{fill:var(--mark-ink);font-weight:800}
+.fig .w{fill:var(--warn);font-weight:800}
+.fig .ln{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.fig .thin{fill:none;stroke:currentColor;stroke-width:1.1;opacity:.5}
+.fig .scr{fill:var(--screen);stroke:currentColor;stroke-width:1.6}
+.fig .gl{fill:none;stroke:var(--mark);stroke-width:2.2;stroke-linecap:round}
+.fig .fa{fill:var(--mark)}
+.fig .fi{fill:var(--ink)}
+.fig .pb{fill:var(--surface);stroke:var(--mark);stroke-width:1.4}
+.fig .red{fill:#e02d3c}
+.fig .wh{fill:#fff}
+.fig .sub{fill:var(--mark-soft);stroke:var(--mark);stroke-width:1.6}
+.fig .subl{stroke:var(--mark);stroke-width:3;stroke-linecap:round;fill:none}
+.fig .ws{stroke:var(--warn);fill:none}
+.fig .wf{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1.6}
+figcaption{color:var(--muted);font-size:.92rem}
+
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mode{display:flex;flex-direction:column;gap:10px}
+.mode ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.mode li{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.alert{border:1px solid var(--warn);background:var(--warn-soft);border-radius:12px;padding:12px 16px;font-weight:600}
+table.fix{width:100%;border-collapse:collapse}
+table.fix th,table.fix td{padding:11px 4px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+table.fix tr:first-child th,table.fix tr:first-child td{border-top:0;padding-top:0}
+table.fix tr:last-child th,table.fix tr:last-child td{padding-bottom:0}
+table.fix th{width:15em;font-weight:700;padding-right:16px}
+
+@media (max-width:980px){
+  .page{grid-template-columns:1fr;gap:20px}
+  nav.toc{position:static;flex-direction:row;flex-wrap:wrap}
+  nav.toc b{display:none}
+  .step{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr 1fr}
+}
+@media (max-width:680px){
+  .tools,.rules,.checks,.cols,.modes,.pair{grid-template-columns:1fr}
+  .fig{min-width:540px}
+  table.fix th{width:auto;display:block;padding-bottom:0}
+  table.fix td{display:block;border-top:0;padding-top:2px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+    <symbol id="i-hp" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="7" rx="1.5"/><rect x="17" y="13" width="4" height="7" rx="1.5"/></symbol>
+    <symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 11l6-3v8l-6-3z"/></symbol>
+    <symbol id="i-ppl" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.5-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14c2.8 0 4.5 2 4.5 5"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M12 15V9M9 11l3-3 3 3"/></symbol>
+    <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16 9a4 4 0 0 1 0 6"/></symbol>
+    <symbol id="i-crowd" viewBox="0 0 150 70"><circle cx="35" cy="24" r="10"/><path d="M15 66q20-36 40 0"/><circle cx="75" cy="24" r="10"/><path d="M55 66q20-36 40 0"/><circle cx="115" cy="24" r="10"/><path d="M95 66q20-36 40 0"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="in">
+    <div>
+      <h1 data-en="Honors Day remote connection manual">아너스데이 원격 연결 매뉴얼</h1>
+      <p data-en="For facilitators (FT): setting up Zoom, the YouTube live stream and Flitto subtitles in your meeting room.">FT용 안내입니다. 회의실에서 Zoom, 유튜브 라이브, 플리토 자막을 연결하는 방법을 순서대로 설명합니다.</p>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="ko" aria-pressed="true">한국어</button>
+      <button type="button" data-lang="en" aria-pressed="false">English</button>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+<nav class="toc" aria-label="Contents">
+  <b data-en="CONTENTS">목차</b>
+  <button type="button" data-go="overview" data-en="Overview">한눈에 보기</button>
+  <button type="button" data-go="setup" data-en="1. Connect the equipment">1. 장비 연결</button>
+  <button type="button" data-go="tv" data-en="2. Stream on the TV">2. TV에 행사 화면</button>
+  <button type="button" data-go="zoom" data-en="3. Join Zoom">3. Zoom 입장</button>
+  <button type="button" data-go="hello" data-en="4. Group greeting">4. 전체 인사</button>
+  <button type="button" data-go="talk" data-en="5. Overseas conversation">5. 해외법인 대화</button>
+  <button type="button" data-go="fix" data-en="If something goes wrong">문제가 생기면</button>
+</nav>
+
+<main>
+
+<section id="overview">
+  <h2 data-en="Overview">한눈에 보기</h2>
+  <div class="tools">
+    <div class="box tool">
+      <b>Zoom</b>
+      <p data-en="Shows your room to the venue. Used for the greeting and for conversation.">우리 회의실 모습을 행사장에 보여 줍니다. 인사와 대화에 씁니다.</p>
+      <span class="tag" data-en="HQ · Global">국내 · 해외</span>
+    </div>
+    <div class="box tool">
+      <b data-en="YouTube live">유튜브 라이브</b>
+      <p data-en="Where you watch the event. The sound comes from here.">행사를 시청합니다. 소리도 여기서 듣습니다.</p>
+      <span class="tag" data-en="HQ · Global">국내 · 해외</span>
+    </div>
+    <div class="box tool">
+      <b data-en="Flitto">플리토</b>
+      <p data-en="Live translated subtitles, shown next to the stream.">실시간 번역 자막입니다. 유튜브 옆에 함께 띄웁니다.</p>
+      <span class="tag" data-en="Global only">해외법인만</span>
+    </div>
+  </div>
+  <ol class="rules">
+    <li><span data-en="Only one device per room joins Zoom.">한 회의실에서 Zoom은 한 대만 접속합니다.</span></li>
+    <li><span data-en="On Zoom: camera ON, audio OFF.">Zoom은 카메라 ON, 오디오 OFF로 둡니다.</span></li>
+    <li><span data-en="Always mute YouTube while you speak on Zoom.">Zoom으로 말할 때는 유튜브를 반드시 음소거합니다.</span></li>
+  </ol>
+  <ol class="flow">
+    <li><span>STEP 1</span><i data-en="Connect laptop and TV" style="font-style:normal">노트북과 TV 연결</i></li>
+    <li><span>STEP 2</span><i data-en="YouTube on the TV" style="font-style:normal">TV에 유튜브 띄우기</i></li>
+    <li><span>STEP 3</span><i data-en="Join Zoom" style="font-style:normal">Zoom 입장</i></li>
+    <li><span>STEP 4</span><i data-en="Wave at the greeting" style="font-style:normal">전체 인사 때 손 흔들기</i></li>
+    <li><span>STEP 5</span><i data-en="Global: speak when called" style="font-style:normal">해외: 호명되면 대화</i></li>
+  </ol>
+</section>
+
+<section id="setup">
+  <h2><span class="part">STEP 1</span><span data-en="Connect the equipment">장비 연결</span></h2>
+  <p class="lead" data-en="Pick the layout that matches the number of laptops in your room.">회의실의 노트북 대수에 맞는 구성을 고릅니다.</p>
+  <div class="cols">
+    <figure class="box">
+      <h3 data-en="One laptop">노트북 1대</h3>
+      <div class="scroll">
+      <svg class="fig" viewBox="0 0 560 330" role="img" aria-label="노트북 한 대를 HDMI로 TV에 연결한 그림. 노트북 화면에는 Zoom, TV에는 유튜브 라이브가 나온다." data-en-label="One laptop connected to a TV by HDMI. Zoom is on the laptop screen and the YouTube live stream is on the TV.">
+        <defs><marker id="arA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="fa" d="M0 0L10 5L0 10z"/></marker></defs>
+        <text class="b" x="110" y="52" text-anchor="middle" data-en="Laptop screen">노트북 화면</text>
+        <rect class="scr" x="30" y="80" width="160" height="100" rx="6"/>
+        <path class="ln" d="M12 180H208L220 195H0Z"/>
+        <g class="thin">
+          <rect x="42" y="98" width="42" height="32" rx="2"/><rect x="89" y="98" width="42" height="32" rx="2"/><rect x="136" y="98" width="42" height="32" rx="2"/>
+          <rect x="42" y="135" width="42" height="32" rx="2"/><rect x="89" y="135" width="42" height="32" rx="2"/><rect x="136" y="135" width="42" height="32" rx="2"/>
+        </g>
+        <circle class="fa" cx="110" cy="88" r="4"/>
+        <path class="gl" d="M110 82V66"/>
+        <text class="g" x="120" y="72" data-en="Webcam">웹캠</text>
+        <text class="b" x="110" y="222" text-anchor="middle">Zoom</text>
+        <text class="m" x="110" y="242" text-anchor="middle" data-en="Camera on · audio off">카메라 ON · 오디오 OFF</text>
+
+        <path class="gl" d="M192 130H292" marker-end="url(#arA)"/>
+        <rect class="pb" x="215" y="118" width="54" height="24" rx="12"/>
+        <text class="g" x="242" y="135" text-anchor="middle">HDMI</text>
+
+        <text class="b" x="425" y="26" text-anchor="middle" data-en="TV (extended screen)">TV (확장 화면)</text>
+        <rect class="scr" x="300" y="40" width="250" height="150" rx="6"/>
+        <path class="ln" d="M425 190V206M385 206H465"/>
+        <circle class="red" cx="425" cy="104" r="21"/>
+        <path class="wh" d="M418 93L437 104L418 115Z"/>
+        <text x="425" y="154" text-anchor="middle" data-en="YouTube live">유튜브 라이브</text>
+        <text class="b" x="425" y="232" text-anchor="middle" data-en="YouTube live">유튜브 라이브</text>
+        <text class="m" x="425" y="252" text-anchor="middle" data-en="Sound on (Global: plus Flitto)">소리 ON (해외는 플리토도 함께)</text>
+
+        <g class="ln">
+          <circle cx="180" cy="286" r="10"/><path d="M164 318q16-24 32 0"/>
+          <circle cx="235" cy="286" r="10"/><path d="M219 318q16-24 32 0"/>
+          <circle cx="290" cy="286" r="10"/><path d="M274 318q16-24 32 0"/>
+          <circle cx="345" cy="286" r="10"/><path d="M329 318q16-24 32 0"/>
+        </g>
+        <text class="m" x="372" y="308" data-en="Everyone in view of the webcam">웹캠에 모두 보이게 앉기</text>
+      </svg>
+      </div>
+      <figcaption data-en="The TV is a second screen: YouTube on the TV, Zoom on the laptop.">TV를 두 번째 화면으로 씁니다. TV에는 유튜브, 노트북 화면에는 Zoom을 둡니다.</figcaption>
+    </figure>
+    <figure class="box">
+      <h3 data-en="Two laptops">노트북 2대</h3>
+      <div class="scroll">
+      <svg class="fig" viewBox="0 0 560 330" role="img" aria-label="노트북 두 대 구성. 노트북 A는 HDMI로 TV에 연결해 유튜브를 띄우고, 노트북 B는 Zoom만 접속한다." data-en-label="Two-laptop setup. Laptop A is connected to the TV by HDMI and shows YouTube. Laptop B only runs Zoom.">
+        <defs><marker id="arB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="fa" d="M0 0L10 5L0 10z"/></marker></defs>
+        <text class="b" x="75" y="84" text-anchor="middle" data-en="Laptop A">노트북 A</text>
+        <rect class="scr" x="20" y="100" width="110" height="72" rx="5"/>
+        <path class="ln" d="M8 172H142L152 185H-2Z"/>
+        <circle class="red" cx="75" cy="134" r="12"/>
+        <path class="wh" d="M71 128L82 134L71 140Z"/>
+        <text class="b" x="75" y="212" text-anchor="middle" data-en="TV only">TV 연결 전용</text>
+        <text class="m" x="75" y="232" text-anchor="middle" data-en="No Zoom here">Zoom 접속 안 함</text>
+
+        <path class="gl" d="M132 136H196" marker-end="url(#arB)"/>
+        <rect class="pb" x="140" y="124" width="48" height="24" rx="12"/>
+        <text class="g" x="164" y="141" text-anchor="middle" style="font-size:12px">HDMI</text>
+
+        <text class="b" x="298" y="36" text-anchor="middle">TV</text>
+        <rect class="scr" x="204" y="50" width="188" height="122" rx="6"/>
+        <path class="ln" d="M298 172V186M266 186H330"/>
+        <circle class="red" cx="298" cy="100" r="18"/>
+        <path class="wh" d="M292 91L308 100L292 109Z"/>
+        <text x="298" y="146" text-anchor="middle" data-en="YouTube live">유튜브 라이브</text>
+        <text class="b" x="298" y="212" text-anchor="middle" data-en="YouTube live">유튜브 라이브</text>
+        <text class="m" x="298" y="232" text-anchor="middle" data-en="Global: plus Flitto">해외는 플리토도 함께</text>
+
+        <text class="b" x="484" y="66" text-anchor="middle" data-en="Laptop B">노트북 B</text>
+        <rect class="scr" x="429" y="100" width="110" height="72" rx="5"/>
+        <path class="ln" d="M417 172H551L559 185H409Z"/>
+        <g class="thin">
+          <rect x="439" y="114" width="28" height="22" rx="2"/><rect x="470" y="114" width="28" height="22" rx="2"/><rect x="501" y="114" width="28" height="22" rx="2"/>
+          <rect x="439" y="140" width="28" height="22" rx="2"/><rect x="470" y="140" width="28" height="22" rx="2"/><rect x="501" y="140" width="28" height="22" rx="2"/>
+        </g>
+        <circle class="fa" cx="484" cy="107" r="3.5"/>
+        <path class="gl" d="M484 102V88"/>
+        <text class="g" x="493" y="93" data-en="Webcam">웹캠</text>
+        <text class="b" x="484" y="212" text-anchor="middle" data-en="Zoom only">Zoom 전용</text>
+        <text class="m" x="484" y="232" text-anchor="middle" data-en="Faces the room">참석자 쪽으로</text>
+
+        <g class="ln">
+          <circle cx="215" cy="286" r="10"/><path d="M199 318q16-24 32 0"/>
+          <circle cx="270" cy="286" r="10"/><path d="M254 318q16-24 32 0"/>
+          <circle cx="325" cy="286" r="10"/><path d="M309 318q16-24 32 0"/>
+          <circle cx="380" cy="286" r="10"/><path d="M364 318q16-24 32 0"/>
+        </g>
+      </svg>
+      </div>
+      <figcaption data-en="One job per laptop: A drives the TV, B runs Zoom. Never join Zoom on both.">노트북마다 역할을 하나씩 줍니다. A는 TV, B는 Zoom 담당입니다. 두 대 모두 Zoom에 접속하면 안 됩니다.</figcaption>
+    </figure>
+  </div>
+
+  <div class="steps">
+    <div class="step text">
+      <div class="say"><div>
+        <h3 data-en="Connect the laptop to the TV with the HDMI cable">노트북과 TV를 HDMI 케이블로 연결합니다</h3>
+        <p data-en="Then switch the TV input to HDMI with the remote. With two laptops, this is laptop A.">리모컨으로 TV 입력을 HDMI로 바꿉니다. 노트북 2대라면 노트북 A를 연결합니다.</p>
+      </div></div>
+    </div>
+    <div class="step">
+      <div class="say"><div>
+        <h3 data-en="Press Win + P and choose Extend">Win + P를 누르고 확장을 고릅니다</h3>
+        <p data-en="Hold <kbd>Win</kbd> and press <kbd>P</kbd>. A panel opens on the right side of the screen. Choose <b>Extend</b>."><kbd>Win</kbd> 키를 누른 채 <kbd>P</kbd>를 누르면 화면 오른쪽에 창이 열립니다. <b>확장</b>을 고릅니다.</p>
+        <p class="note" data-en="With two laptops, laptop A may use Duplicate instead. On a Mac: System Settings → Displays → Extended display.">노트북 2대일 때 노트북 A는 복제로 해도 됩니다. Mac은 시스템 설정 → 디스플레이 → 확장입니다.</p>
+      </div></div>
+      <div class="shot dark"><div class="body">
+        <div class="winp">
+          <b data-en="PROJECT">프로젝트</b>
+          <span data-en="PC screen only">PC 화면만</span>
+          <span data-en="Duplicate">복제</span>
+          <span class="pick hit"><i style="font-style:normal" data-en="Extend">확장</i><span class="tip" data-en="Choose">선택</span></span>
+          <span data-en="Second screen only">두 번째 화면만</span>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section id="tv">
+  <h2><span class="part">STEP 2</span><span data-en="Put the event on the TV">TV에 행사 화면 띄우기</span></h2>
+  <figure class="box">
+    <div class="scroll">
+    <svg class="fig" viewBox="0 0 720 250" role="img" aria-label="TV 화면 배치 두 가지. 국내 회의실은 유튜브를 전체 화면으로, 해외법인 회의실은 왼쪽에 유튜브, 오른쪽에 플리토 자막을 나란히 띄운다." data-en-label="Two TV layouts. HQ rooms show YouTube in full screen. Global rooms show YouTube on the left and Flitto subtitles on the right.">
+      <text class="b" x="185" y="24" text-anchor="middle" data-en="HQ rooms">국내 회의실</text>
+      <rect class="scr" x="40" y="38" width="290" height="165" rx="6"/>
+      <path class="ln" d="M185 203V217M145 217H225"/>
+      <circle class="red" cx="185" cy="108" r="22"/>
+      <path class="wh" d="M178 97L197 108L178 119Z"/>
+      <text x="185" y="160" text-anchor="middle" data-en="YouTube live">유튜브 라이브</text>
+      <text class="m" x="185" y="242" text-anchor="middle" data-en="YouTube in full screen">유튜브 전체 화면</text>
+
+      <text class="b" x="535" y="24" text-anchor="middle" data-en="Global rooms">해외법인 회의실</text>
+      <rect class="scr" x="390" y="38" width="290" height="165" rx="6"/>
+      <path class="ln" d="M535 203V217M495 217H575"/>
+      <rect class="thin" x="398" y="46" width="186" height="149" rx="3"/>
+      <circle class="red" cx="491" cy="108" r="20"/>
+      <path class="wh" d="M485 98L502 108L485 118Z"/>
+      <text x="491" y="158" text-anchor="middle" data-en="YouTube live">유튜브 라이브</text>
+      <rect class="sub" x="590" y="46" width="82" height="149" rx="3"/>
+      <text class="g" x="631" y="68" text-anchor="middle" data-en="Flitto">플리토</text>
+      <path class="subl" d="M600 88H662M600 102H650M600 116H658M600 138H662M600 152H644M600 166H656"/>
+      <text class="m" x="535" y="242" text-anchor="middle" data-en="YouTube left · Flitto right">왼쪽 유튜브 · 오른쪽 플리토</text>
+    </svg>
+    </div>
+    <figcaption data-en="Global offices keep the stream and the subtitles on one TV, side by side.">해외법인은 TV 한 대에 행사 화면과 자막을 나란히 둡니다.</figcaption>
+  </figure>
+
+  <div class="cols">
+    <div class="box" style="display:flex;flex-direction:column;gap:10px">
+      <h3 data-en="HQ: YouTube in full screen">국내: 유튜브 전체 화면</h3>
+      <ol style="margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px">
+        <li data-en="Open the YouTube live link in the browser.">브라우저에서 유튜브 라이브 링크를 엽니다.</li>
+        <li data-en="Drag the browser window to the right until it appears on the TV.">브라우저 창을 오른쪽으로 끌어 TV 화면으로 옮깁니다.</li>
+        <li data-en="Click the video and press <kbd>F</kbd> for full screen.">영상을 한 번 누르고 <kbd>F</kbd>를 눌러 전체 화면으로 봅니다.</li>
+        <li data-en="Check that the sound comes from the TV.">소리가 TV에서 나오는지 확인합니다.</li>
+      </ol>
+    </div>
+    <div class="box" style="display:flex;flex-direction:column;gap:10px">
+      <h3 data-en="Global: YouTube and Flitto side by side">해외: 유튜브와 플리토 나란히</h3>
+      <ol style="margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px">
+        <li data-en="Open YouTube and Flitto in two separate browser windows (<kbd>Ctrl</kbd> + <kbd>N</kbd> opens a new window).">유튜브와 플리토를 브라우저 창 두 개로 따로 엽니다. 새 창은 <kbd>Ctrl</kbd> + <kbd>N</kbd>입니다.</li>
+        <li data-en="Drag both windows onto the TV.">두 창을 모두 TV 화면으로 끌어 옮깁니다.</li>
+        <li data-en="Click the YouTube window and press <kbd>Win</kbd> + <kbd>←</kbd>. Click the Flitto window and press <kbd>Win</kbd> + <kbd>→</kbd>.">유튜브 창을 누르고 <kbd>Win</kbd> + <kbd>←</kbd>, 플리토 창을 누르고 <kbd>Win</kbd> + <kbd>→</kbd>를 누릅니다.</li>
+        <li data-en="Drag the border between them to make YouTube wider, then choose the subtitle language in Flitto.">가운데 경계선을 끌어 유튜브를 넓히고, 플리토에서 자막 언어를 고릅니다.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="box" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+    <img src="flitto-qr.png" alt="Flitto QR" width="96" height="96" style="border-radius:8px;background:#fff">
+    <div style="flex:1;min-width:220px">
+      <h3 data-en="Links">링크</h3>
+      <p><b data-en="Flitto:">플리토:</b> <a href="https://stage.vogl.ai/audience/288806">stage.vogl.ai/audience/288806</a></p>
+      <p class="note" data-en="The Zoom and YouTube links will be sent separately. Anyone can also open Flitto on a phone with the QR code.">Zoom과 유튜브 링크는 별도로 보내 드립니다. QR 코드로 각자 휴대폰에서 플리토를 열어도 됩니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="zoom">
+  <h2><span class="part">STEP 3</span><span data-en="Join Zoom">Zoom 입장</span></h2>
+  <p class="lead" data-en="Follow the six screens in order. The pictures are simplified drawings; your Zoom version may look slightly different.">아래 여섯 화면을 순서대로 따라 합니다. 그림은 단순화한 예시이며, Zoom 버전에 따라 모양이 조금 다를 수 있습니다.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="say"><div>
+        <h3 data-en="Click the Zoom link, then Open Zoom Meetings">Zoom 링크를 누르고, Zoom Meetings 열기를 누릅니다</h3>
+        <p data-en="The link opens a browser page with a small pop-up at the top. Click <b>Open Zoom Meetings</b>.">링크를 누르면 브라우저 페이지가 열리고 위쪽에 작은 팝업이 뜹니다. <b>Zoom Meetings 열기</b>를 누릅니다.</p>
+        <p class="note" data-en="No pop-up? Click Launch Meeting in the middle of the page. Install the Zoom app before the event day.">팝업이 안 보이면 페이지 가운데의 회의 시작(Launch Meeting)을 누릅니다. Zoom 앱은 행사 전날까지 미리 설치해 둡니다.</p>
+      </div></div>
+      <div class="shot">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">zoom.us/j/…</span></div>
+        <div class="body">
+          <div class="dlg">
+            <div class="hd"><span data-en="Open Zoom Meetings?">Zoom Meetings을(를) 여시겠습니까?</span></div>
+            <div class="acts">
+              <span class="btn pri hit"><i style="font-style:normal" data-en="Open Zoom Meetings">Zoom Meetings 열기</i><span class="tip" data-en="Click">클릭</span></span>
+              <span class="btn" data-en="Cancel">취소</span>
+            </div>
+          </div>
+          <span class="btn" data-en="Launch Meeting">회의 시작</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="say"><div>
+        <h3 data-en="Type your name by the entry rule, then Join">입장 규칙대로 이름을 입력하고 참가를 누릅니다</h3>
+        <table class="rule">
+          <tr><th data-en="Group">구분</th><th data-en="Format">형식</th><th data-en="Example">예시</th></tr>
+          <tr><td data-en="HQ (Korea)">HQ (국내)</td><td>[HQ] OOO팀</td><td class="ex">[HQ] 건축사업팀</td></tr>
+          <tr><td data-en="Global (overseas)">Global (해외)</td><td>[Country] City</td><td class="ex">[China] Shanghai</td></tr>
+        </table>
+        <p data-en="Include the square brackets, and put one space after them.">대괄호 [ ]까지 그대로 입력하고, 대괄호 뒤에 한 칸 띄웁니다.</p>
+        <p class="note" data-en="If Zoom lets you in without asking for a name, fix it in screen 6.">이름을 묻지 않고 바로 입장되면 6번 화면에서 이름을 바꿉니다.</p>
+      </div></div>
+      <div class="shot">
+        <div class="chrome"><span class="ttl">Zoom</span></div>
+        <div class="body">
+          <div class="dlg">
+            <div class="hd"><span data-en="Enter your name">이름 입력</span></div>
+            <span class="field hit">[HQ] 건축사업팀<span class="tip" data-en="Type here">여기에 입력</span></span>
+            <div class="acts">
+              <span class="btn pri" data-en="Join">참가</span>
+              <span class="btn" data-en="Cancel">취소</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="say"><div>
+        <h3 data-en="Choose Join with Video">비디오 사용하여 참가를 누릅니다</h3>
+        <p data-en="A preview of your camera appears. Check that the room is visible and click <b>Join with Video</b>.">내 카메라 미리보기가 뜹니다. 회의실이 잘 보이는지 확인하고 <b>비디오 사용하여 참가</b>를 누릅니다.</p>
+        <p class="note" data-en="If you see a message that the host will let you in soon, just wait.">호스트가 곧 입장시켜 준다는 안내가 보이면 그대로 기다립니다.</p>
+      </div></div>
+      <div class="shot">
+        <div class="chrome"><span class="ttl" data-en="Video Preview">비디오 미리보기</span></div>
+        <div class="body">
+          <div class="dlg">
+            <div class="preview"><svg viewBox="0 0 150 70" aria-hidden="true"><use href="#i-crowd"/></svg></div>
+            <div class="col">
+              <span class="btn pri hit"><i style="font-style:normal" data-en="Join with Video">비디오 사용하여 참가</i><span class="tip" data-en="Click">클릭</span></span>
+              <span class="btn" data-en="Join without Video">비디오 없이 참가</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="say"><div>
+        <h3 data-en="Close the audio window with X: audio OFF">오디오 창은 X로 닫습니다: 오디오 OFF</h3>
+        <p data-en="A window asks you to join audio. <b>Do not click the blue button.</b> Close the window with the <b>X</b> in the corner.">오디오에 참가하라는 창이 뜹니다. <b>파란 버튼을 누르지 말고</b> 오른쪽 위 <b>X</b>로 창을 닫습니다.</p>
+        <p class="note" data-en="This keeps both the microphone and the Zoom speaker off, so event sound cannot loop back. Clicked it by mistake? See screen 5.">이렇게 하면 마이크와 Zoom 스피커가 모두 꺼져, 행사 소리가 되돌아가지 않습니다. 실수로 눌렀다면 5번 화면을 봅니다.</p>
+      </div></div>
+      <div class="shot">
+        <div class="chrome"><span class="ttl" data-en="Zoom Meeting">Zoom 회의</span></div>
+        <div class="body">
+          <div class="dlg">
+            <div class="hd"><span data-en="Join Audio">오디오 참가</span><span class="x hit">✕<span class="tip" data-en="Close">닫기</span></span></div>
+            <div class="col">
+              <span class="btn pri hit no"><i style="font-style:normal" data-en="Join with Computer Audio">컴퓨터 오디오로 참가</i><span class="tip no" data-en="Do not click">누르지 않기</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="say"><div>
+        <h3 data-en="Check the two buttons at the bottom left">왼쪽 아래 버튼 두 개를 확인합니다</h3>
+        <ul>
+          <li data-en="<b>Audio:</b> a headphone icon labelled <b>Join Audio</b> means audio is OFF. Leave it."><b>오디오:</b> 헤드폰 모양에 <b>오디오 참가</b>라고 쓰여 있으면 OFF 상태입니다. 그대로 둡니다.</li>
+          <li data-en="<b>Camera:</b> a red slash and <b>Start Video</b> means the camera is off. Click it once so the slash disappears."><b>카메라:</b> 빨간 사선과 <b>비디오 시작</b>이 보이면 꺼진 상태입니다. 한 번 눌러 사선을 없앱니다.</li>
+        </ul>
+        <p class="note" data-en="If the first button shows a microphone instead, audio is connected: click the <b>^</b> next to it and choose <b>Leave Computer Audio</b>.">첫 버튼이 마이크 모양이면 오디오가 연결된 상태입니다. 옆의 <b>^</b>를 누르고 <b>컴퓨터 오디오 나가기</b>(Leave Computer Audio)를 고릅니다.</p>
+      </div></div>
+      <div class="pair">
+        <div>
+          <div class="cap"><span class="pill off" data-en="BEFORE">누르기 전</span><span data-en="Camera off">카메라 꺼짐</span></div>
+          <div class="shot dark">
+            <div class="body" style="padding:10px"><div class="tile" style="height:92px">[HQ] 건축사업팀</div></div>
+            <div class="zbar" data-audio="none" data-video="off" data-hit="video" data-mini="1"></div>
+          </div>
+        </div>
+        <div>
+          <div class="cap"><span class="pill on" data-en="AFTER">누른 뒤</span><span data-en="Camera on">카메라 켜짐</span></div>
+          <div class="shot dark">
+            <div class="body" style="padding:10px"><div class="tile" style="height:92px"><svg class="ppl" viewBox="0 0 150 70" aria-hidden="true"><use href="#i-crowd"/></svg><span class="nm">[HQ] 건축사업팀</span></div></div>
+            <div class="zbar" data-audio="none" data-video="on" data-mini="1"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="say"><div>
+        <h3 data-en="Wrong name? Rename yourself">이름이 규칙과 다르면 바꿉니다</h3>
+        <ul>
+          <li data-en="Click <b>Participants</b> on the bottom bar.">아래 도구 모음에서 <b>참가자</b>를 누릅니다.</li>
+          <li data-en="Move the mouse over your own name and click <b>More</b>.">목록에서 내 이름에 마우스를 올리고 <b>더 보기</b>를 누릅니다.</li>
+          <li data-en="Choose <b>Rename</b>, type the name by the rule, and confirm."><b>이름 바꾸기</b>를 고르고 규칙대로 입력한 뒤 확인을 누릅니다.</li>
+        </ul>
+      </div></div>
+      <div class="shot">
+        <div class="chrome"><span class="ttl" data-en="Participants">참가자</span></div>
+        <div class="body" style="align-items:flex-start;flex-direction:row;flex-wrap:wrap;justify-content:center">
+          <div class="plist">
+            <div class="pr"><span class="av"></span><span class="pn">user01 <span data-en="(me)">(나)</span></span><span class="btn hit" style="padding:3px 10px"><i style="font-style:normal" data-en="More">더 보기</i><span class="tip">1</span></span></div>
+            <div class="pr dimrow"><span class="av"></span><span class="pn">[China] Shanghai</span></div>
+            <div class="pr dimrow"><span class="av"></span><span class="pn">[HQ] 구조기술팀</span></div>
+          </div>
+          <div class="menu">
+            <span class="mhit hit"><i style="font-style:normal" data-en="Rename">이름 바꾸기</i><span class="tip">2</span></span>
+            <span data-en="Edit profile picture" style="color:#8b94a1">프로필 사진 편집</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3 data-en="Ready when all three are true">세 가지가 맞으면 준비 끝입니다</h3>
+  <ul class="checks">
+    <li><div><b data-en="Name follows the rule">이름이 규칙대로</b><span>[HQ] OOO팀 · [Country] City</span></div></li>
+    <li><div><b data-en="Camera ON">카메라 ON</b><span data-en="No red slash on the video button">비디오 버튼에 빨간 사선 없음</span></div></li>
+    <li><div><b data-en="Audio OFF">오디오 OFF</b><span data-en="First button shows a headphone, Join Audio">첫 버튼이 헤드폰 모양, 오디오 참가</span></div></li>
+  </ul>
+</section>
+
+<section id="hello">
+  <h2><span class="part">STEP 4</span><span data-en="Group greeting">전체 인사</span></h2>
+  <div class="step" style="counter-increment:none">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <p data-en="The event opens with every HQ and Global room greeting each other on screen.">행사 첫 순서에 국내와 해외 모든 회의실이 화면으로 함께 인사합니다.</p>
+      <ol style="margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px">
+        <li data-en="Be connected and seated in front of the camera before the event starts.">행사 시작 전에 접속을 마치고 카메라 앞에 앉습니다.</li>
+        <li data-en="When the host asks everyone to say hello, look at the webcam and wave together.">사회자가 인사를 청하면 웹캠을 보고 다 같이 손을 흔듭니다.</li>
+        <li data-en="Leave audio off. Your room only has to be seen.">오디오는 그대로 끈 채로 둡니다. 우리 회의실 모습만 보이면 됩니다.</li>
+      </ol>
+      <p class="note" data-en="YouTube runs a little behind the venue. Start waving as soon as you hear the host, and keep going for at least 10 seconds.">유튜브는 현장보다 조금 늦게 나옵니다. 안내가 들리면 바로 시작해 10초 이상 흔들어 주세요.</p>
+    </div>
+    <svg class="fig" viewBox="150 6 420 160" role="img" aria-label="Zoom 화면 안에서 참석자 네 명이 웹캠을 보고 손을 흔드는 그림." data-en-label="Four people inside a Zoom frame waving at the webcam.">
+      <rect class="scr" x="180" y="16" width="360" height="140" rx="8"/>
+      <circle class="fa" cx="360" cy="27" r="4"/>
+      <g class="ln">
+        <circle cx="240" cy="82" r="13"/><path d="M216 146q24-46 48 0"/><path d="M258 116L270 78"/>
+        <circle cx="320" cy="82" r="13"/><path d="M296 146q24-46 48 0"/><path d="M338 116L350 78"/>
+        <circle cx="400" cy="82" r="13"/><path d="M376 146q24-46 48 0"/><path d="M418 116L430 78"/>
+        <circle cx="480" cy="82" r="13"/><path d="M456 146q24-46 48 0"/><path d="M498 116L510 78"/>
+      </g>
+      <g class="fa"><circle cx="271" cy="73" r="5"/><circle cx="351" cy="73" r="5"/><circle cx="431" cy="73" r="5"/><circle cx="511" cy="73" r="5"/></g>
+      <g class="gl">
+        <path d="M262 62q4-6 10-5M280 60q5 5 4 11"/><path d="M342 62q4-6 10-5M360 60q5 5 4 11"/>
+        <path d="M422 62q4-6 10-5M440 60q5 5 4 11"/><path d="M502 62q4-6 10-5M520 60q5 5 4 11"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section id="talk">
+  <h2><span class="part">STEP 5</span><span data-en="Overseas conversation">해외법인 대화</span></h2>
+  <p class="lead" data-en="Global offices only. During the event the host calls on some offices to speak on Zoom. Howling, the loud squeal, starts when event sound finds its way back into a microphone.">해외법인만 해당합니다. 행사 중에 사회자가 일부 법인을 호명해 Zoom으로 대화합니다. 하울링(삐— 소리)은 행사 소리가 다시 마이크로 들어갈 때 생깁니다.</p>
+
+  <div class="cols">
+    <figure class="box">
+      <div class="scroll">
+      <svg class="fig" viewBox="0 0 560 196" role="img" aria-label="하울링이 생기는 고리. TV 스피커의 유튜브 소리가 노트북 마이크로 들어가 Zoom을 거쳐 행사장으로 가고, 유튜브 라이브를 통해 다시 TV로 돌아온다. TV 스피커와 마이크 사이를 끊는다." data-en-label="The howling loop. YouTube sound from the TV speaker enters the laptop microphone, travels through Zoom to the venue, and returns to the TV through the YouTube stream. The loop is cut between the TV speaker and the microphone.">
+        <defs><marker id="arD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="fi" d="M0 0L10 5L0 10z"/></marker></defs>
+        <g class="ln">
+          <rect x="6" y="58" width="112" height="50" rx="8"/>
+          <rect x="150" y="58" width="112" height="50" rx="8"/>
+          <rect x="294" y="58" width="112" height="50" rx="8"/>
+          <rect x="438" y="58" width="112" height="50" rx="8"/>
+          <path d="M262 83H290" marker-end="url(#arD)"/>
+          <path d="M406 83H434" marker-end="url(#arD)"/>
+          <path d="M494 108V150H62V112" marker-end="url(#arD)"/>
+        </g>
+        <path class="ws" d="M118 83H150" stroke-width="1.6" stroke-dasharray="4 4"/>
+        <circle class="wf" cx="134" cy="83" r="12"/>
+        <path class="ws" d="M129 78L139 88M139 78L129 88" stroke-width="2.2" stroke-linecap="round"/>
+        <text class="w" x="134" y="32" text-anchor="middle" data-en="Cut the loop here">여기를 끊습니다</text>
+        <path class="ws" d="M134 38V68" stroke-width="1.2"/>
+        <text class="b" x="62" y="88" text-anchor="middle" data-en="TV speaker">TV 스피커</text>
+        <text class="b" x="206" y="88" text-anchor="middle" data-en="Laptop mic">노트북 마이크</text>
+        <text class="b" x="350" y="88" text-anchor="middle" data-en="Zoom → venue">Zoom → 행사장</text>
+        <text class="b" x="494" y="88" text-anchor="middle" data-en="YouTube live">유튜브 라이브</text>
+        <text class="m" x="278" y="172" text-anchor="middle" data-en="comes back a few seconds late">몇 초 늦게 다시 돌아옴</text>
+      </svg>
+      </div>
+      <figcaption data-en="Mute YouTube before the microphone goes on, and the loop is broken.">마이크를 켜기 전에 유튜브 소리를 끄면 고리가 끊깁니다.</figcaption>
+    </figure>
+    <div class="modes" style="grid-template-columns:1fr">
+      <div class="box mode">
+        <h3 data-en="While watching">시청할 때</h3>
+        <ul>
+          <li><span data-en="YouTube sound">유튜브 소리</span><span class="pill on">ON</span></li>
+          <li><span data-en="Zoom audio and microphone">Zoom 오디오 · 마이크</span><span class="pill off">OFF</span></li>
+        </ul>
+      </div>
+      <div class="box mode">
+        <h3 data-en="While speaking">대화할 때</h3>
+        <ul>
+          <li><span data-en="YouTube sound">유튜브 소리</span><span class="pill off">OFF</span></li>
+          <li><span data-en="Zoom audio and microphone">Zoom 오디오 · 마이크</span><span class="pill on">ON</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="say"><div>
+        <h3 data-en="Shortly before your turn: mute YouTube">차례가 다가오면 유튜브를 음소거합니다</h3>
+        <p data-en="Click the speaker icon on the video, or click the video and press <kbd>M</kbd>.">영상 아래 스피커 아이콘을 누르거나, 영상을 누르고 <kbd>M</kbd>을 누릅니다.</p>
+        <p class="note" data-en="Turning the volume down is not enough. Mute it completely.">소리를 줄이는 것만으로는 부족합니다. 완전히 음소거합니다.</p>
+      </div></div>
+      <div class="shot dark"><div class="body">
+        <div class="ytbar">
+          <span class="hit" style="display:inline-flex;padding:2px"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-vol"/></svg><span class="tip" data-en="Click">클릭</span></span>
+          <span class="live">● LIVE</span><span class="sp"></span><span>YouTube</span>
+        </div>
+      </div></div>
+    </div>
+    <div class="step">
+      <div class="say"><div>
+        <h3 data-en="Click Join Audio, then Join with Computer Audio">오디오 참가를 누르고, 컴퓨터 오디오로 참가를 누릅니다</h3>
+        <p data-en="This time you do click the blue button. From now on you hear the host through Zoom, with no delay.">이번에는 파란 버튼을 누릅니다. 이제 사회자 목소리를 Zoom으로 지연 없이 듣습니다.</p>
+        <p class="note" data-en="If the microphone is already live (no red slash), click Mute and wait for your turn.">연결 직후 마이크가 켜져 있으면(빨간 사선 없음) 음소거를 눌러 끄고 차례를 기다립니다.</p>
+      </div></div>
+      <div class="shot dark"><div class="zbar" data-audio="none" data-video="on" data-hit="audio"></div></div>
+    </div>
+    <div class="step">
+      <div class="say"><div>
+        <h3 data-en="When called: click Unmute and speak">호명되면 음소거 해제를 누르고 말합니다</h3>
+        <p data-en="One speaker at a time, close to the laptop.">한 번에 한 사람만, 노트북 가까이에서 말합니다.</p>
+      </div></div>
+      <div class="shot dark"><div class="zbar" data-audio="muted" data-video="on" data-hit="audio"></div></div>
+    </div>
+    <div class="step">
+      <div class="say"><div>
+        <h3 data-en="When finished: click Mute right away">말이 끝나면 바로 음소거를 누릅니다</h3>
+      </div></div>
+      <div class="shot dark"><div class="zbar" data-audio="live" data-video="on" data-hit="audio"></div></div>
+    </div>
+    <div class="step">
+      <div class="say"><div>
+        <h3 data-en="Leave Zoom audio, then unmute YouTube">Zoom 오디오를 끊고, 유튜브 음소거를 풉니다</h3>
+        <p data-en="Click the <b>^</b> next to the microphone and choose <b>Leave Computer Audio</b>. The button turns back into a headphone. Then unmute YouTube with <kbd>M</kbd>.">마이크 옆 <b>^</b>를 누르고 <b>컴퓨터 오디오 나가기</b>(Leave Computer Audio)를 고릅니다. 버튼이 다시 헤드폰 모양이 됩니다. 그다음 <kbd>M</kbd>으로 유튜브 음소거를 풉니다.</p>
+        <p class="note" data-en="Keep this order: microphone off first, YouTube sound on last.">순서를 지킵니다. 마이크를 먼저 끄고, 유튜브 소리는 마지막에 켭니다.</p>
+      </div></div>
+      <div class="shot dark">
+        <div class="body" style="align-items:flex-start;padding:12px 12px 0">
+          <div class="menu" style="margin-left:26px">
+            <span data-en="Select a microphone…" style="color:#8b94a1">마이크 선택…</span>
+            <span class="mhit hit"><i style="font-style:normal" data-en="Leave Computer Audio">컴퓨터 오디오 나가기</i><span class="tip">2</span></span>
+          </div>
+        </div>
+        <div class="zbar" data-audio="muted" data-video="on" data-hit="caret" data-tip="1"></div>
+      </div>
+    </div>
+  </div>
+  <div class="alert" data-en="If you hear a squeal, mute the microphone first. Then check that YouTube is muted and that no phone or second laptop in the room has joined Zoom.">삐— 소리가 나면 먼저 마이크를 끕니다. 그다음 유튜브가 음소거됐는지, 같은 방의 휴대폰이나 다른 노트북이 Zoom에 접속해 있지 않은지 확인합니다.</div>
+</section>
+
+<section id="fix">
+  <h2 data-en="If something goes wrong">문제가 생기면</h2>
+  <div class="box">
+    <table class="fix">
+      <tr><th data-en="Nothing on the TV">TV에 화면이 안 나옴</th><td data-en="Check that the TV input is HDMI, then press <kbd>Win</kbd> + <kbd>P</kbd> and choose Extend again.">TV 입력이 HDMI인지 확인하고, <kbd>Win</kbd> + <kbd>P</kbd>에서 확장을 다시 고릅니다.</td></tr>
+      <tr><th data-en="Sound comes from the laptop">소리가 노트북에서 남</th><td data-en="Click the speaker icon at the bottom right of the taskbar and pick the TV as the output device.">작업 표시줄 오른쪽 아래 스피커 아이콘을 눌러 출력 장치를 TV로 바꿉니다.</td></tr>
+      <tr><th data-en="YouTube keeps stalling">유튜브가 끊김</th><td data-en="Click the gear icon on the video and lower the quality to 720p.">영상의 톱니바퀴 아이콘을 눌러 화질을 720p로 낮춥니다.</td></tr>
+      <tr><th data-en="Camera will not turn on">카메라가 안 켜짐</th><td data-en="Click the <b>^</b> next to the video button and pick another camera. Close any other app that is using the camera.">비디오 버튼 옆 <b>^</b>를 눌러 다른 카메라를 고릅니다. 카메라를 쓰는 다른 프로그램은 닫습니다.</td></tr>
+      <tr><th data-en="Your room looks dark">우리 화면이 어두움</th><td data-en="Turn the room lights on and avoid sitting with a window behind you.">회의실 조명을 켜고, 창문을 등지고 앉지 않습니다.</td></tr>
+    </table>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+// Build the mock Zoom toolbars from their data attributes.
+const LBL = {
+  none: ['오디오 참가', 'Join Audio', 'hp'], muted: ['음소거 해제', 'Unmute', 'mic'], live: ['음소거', 'Mute', 'mic'],
+  off: ['비디오 시작', 'Start Video', 'cam'], on: ['비디오 중지', 'Stop Video', 'cam']
+};
+const icon = (id, slash) => `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${id}"/>${slash ? '<path class="sl" d="M4 4l16 16"/>' : ''}</svg>`;
+const tip = t => `<span class="tip"${t ? '' : ' data-en="Click"'}>${t || '클릭'}</span>`;
+const zi = (key, hit) => {
+  const [ko, en, ic] = LBL[key]; const slash = key === 'muted' || key === 'off';
+  return `<span class="zi${slash ? ' off' : ''}${hit ? ' hit' : ''}">${icon(ic, slash)}<span data-en="${en}">${ko}</span>${hit ? tip() : ''}</span>`;
+};
+const plain = (ic, ko, en) => `<span class="zi dim">${icon(ic)}<span data-en="${en}">${ko}</span></span>`;
+document.querySelectorAll('.zbar').forEach(b => {
+  const d = b.dataset;
+  const caret = d.hit === 'caret' ? `<span class="car hit">^${tip(d.tip)}</span>` : '<span class="car">^</span>';
+  let html = `<span class="grp">${zi(d.audio, d.hit === 'audio')}${caret}${zi(d.video, d.hit === 'video')}<span class="car">^</span></span>`;
+  if (!d.mini) html += `<span class="grp">${plain('ppl', '참가자', 'Participants')}${plain('chat', '채팅', 'Chat')}${plain('share', '화면 공유', 'Share Screen')}</span><span class="leave" data-en="Leave">나가기</span>`;
+  b.innerHTML = html;
+});
+
+const els = [...document.querySelectorAll('[data-en]')];
+els.forEach(e => { e.dataset.ko = e.innerHTML; });
+const labelled = [...document.querySelectorAll('[data-en-label]')];
+labelled.forEach(e => { e.dataset.koLabel = e.getAttribute('aria-label'); });
+const langButtons = [...document.querySelectorAll('.lang button')];
+function setLang(lang){
+  document.documentElement.lang = lang;
+  els.forEach(e => { e.innerHTML = lang === 'en' ? e.dataset.en : e.dataset.ko; });
+  labelled.forEach(e => { e.setAttribute('aria-label', lang === 'en' ? e.dataset.enLabel : e.dataset.koLabel); });
+  langButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  document.title = lang === 'en' ? 'Honors Day remote connection manual' : '아너스데이 원격 연결 매뉴얼';
+}
+const fromHash = () => (location.hash === '#en' ? 'en' : 'ko');
+langButtons.forEach(b => b.addEventListener('click', () => {
+  setLang(b.dataset.lang);
+  try { history.replaceState(null, '', '#' + b.dataset.lang); } catch (e) { location.hash = b.dataset.lang; }
+}));
+addEventListener('hashchange', () => setLang(fromHash()));
+if (fromHash() === 'en') setLang('en');
+
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => {
+  const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById(b.dataset.go).scrollIntoView({behavior: smooth ? 'smooth' : 'auto', block: 'start'});
+}));
+</script>
+</body>
+</html>
