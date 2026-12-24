@@ -184,6 +184,23 @@ table.fix tr:first-child th,table.fix tr:first-child td{border-top:0;padding-top
 table.fix tr:last-child th,table.fix tr:last-child td{padding-bottom:0}
 table.fix th{width:15em;font-weight:700;padding-right:16px}
 
+@media print{
+  @page{size:297mm 420mm;margin:14mm}
+  section{break-inside:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff}
+  .lang,.aud button[aria-selected="false"]{display:none}
+  .aud{grid-template-columns:1fr}
+  .top .in{padding:0 0 0}
+  main{padding:16px 0 0;gap:22px;max-width:none}
+  .box,.step,.trio>div,section.key .modes,h2{break-inside:avoid}
+  h2{break-after:avoid}
+  .shot{box-shadow:none}
+  .split,.step{grid-template-columns:minmax(0,5fr) minmax(0,6fr)!important}
+  .trio{grid-template-columns:repeat(3,1fr)!important}
+  .modes{grid-template-columns:1fr 1fr!important}
+  .fig{min-width:0!important}
+}
 @media (max-width:900px){
   .split,.step{grid-template-columns:1fr}
   .trio{grid-template-columns:1fr}
