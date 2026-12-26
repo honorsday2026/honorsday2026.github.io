@@ -139,6 +139,7 @@ ol.do,ul.do{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:
 figure{margin:0;display:flex;flex-direction:column;gap:10px}
 .scroll{overflow-x:auto}
 .fig{display:block;width:100%;height:auto;color:var(--ink)}
+.dia-m{display:none}
 .fig text{font-family:var(--font);font-size:13px;fill:currentColor}
 .fig .b{font-weight:700;font-size:14px}
 .fig .m{fill:var(--muted)}
@@ -199,7 +200,9 @@ table.fix th{width:15em;font-weight:700;padding-right:16px}
   .split,.step{grid-template-columns:minmax(0,5fr) minmax(0,6fr)!important}
   .trio{grid-template-columns:repeat(3,1fr)!important}
   .modes{grid-template-columns:1fr 1fr!important}
-  .fig{min-width:0!important}
+  .dia{display:block!important}
+  .dia-m{display:none!important}
+  .zbar .grp+.grp{display:flex!important}
 }
 @media (max-width:900px){
   .split,.step{grid-template-columns:1fr}
@@ -207,7 +210,20 @@ table.fix th{width:15em;font-weight:700;padding-right:16px}
 }
 @media (max-width:680px){
   .modes{grid-template-columns:1fr}
-  .fig{min-width:520px}
+  .top .in{padding:16px 16px 0;gap:14px}
+  .top h1{font-size:1.35rem}
+  .aud button{padding:10px 12px}
+  .aud button b{font-size:1.05rem}
+  main{padding:20px 16px 40px;gap:30px}
+  h2{font-size:1.2rem;gap:10px}
+  .box,.step{padding:14px}
+  section.key{padding:14px}
+  .type{font-size:1.1rem}
+  .dia{display:none}
+  .dia-m{display:block;max-width:330px;margin:0 auto}
+  .zbar .grp+.grp{display:none}
+  .state .pill{justify-self:start}
+  .step .say{gap:10px}
   .state li{grid-template-columns:auto 1fr}
   .state span.d{grid-column:1/-1}
   table.fix th{width:auto;display:block;padding-bottom:0}
@@ -223,6 +239,7 @@ table.fix th{width:15em;font-weight:700;padding-right:16px}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path style="fill:var(--mark)" d="M0 0L10 5L0 10z"/></marker>
     <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
     <symbol id="i-hp" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="7" rx="1.5"/><rect x="17" y="13" width="4" height="7" rx="1.5"/></symbol>
     <symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 11l6-3v8l-6-3z"/></symbol>
@@ -267,8 +284,8 @@ table.fix th{width:15em;font-weight:700;padding-right:16px}
       <p class="note" data-en="※ You may also use two laptops: one connected to the TV (YouTube), one for Zoom.">※ 노트북 2대를 사용해서 1대는 TV 연결(유튜브) / 1대는 Zoom 연결 하셔도 무방합니다.</p>
     </div>
     <div class="scroll">
-    <svg class="fig" viewBox="0 0 560 262" role="img" aria-label="노트북 한 대를 HDMI로 TV에 연결한 그림. 노트북 화면에는 Zoom, TV에는 유튜브 라이브가 나온다." data-en-label="One laptop connected to a TV by HDMI. Zoom is on the laptop screen and the YouTube live stream is on the TV.">
-      <defs><marker id="arA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="fa" d="M0 0L10 5L0 10z"/></marker></defs>
+    <svg class="fig dia" viewBox="0 0 560 262" role="img" aria-label="노트북 한 대를 HDMI로 TV에 연결한 그림. 노트북 화면에는 Zoom, TV에는 유튜브 라이브가 나온다." data-en-label="One laptop connected to a TV by HDMI. Zoom is on the laptop screen and the YouTube live stream is on the TV.">
+      <g class="lap">
       <text class="b" x="110" y="52" text-anchor="middle" data-en="Laptop screen">노트북 화면</text>
       <rect class="scr" x="30" y="80" width="160" height="100" rx="6"/>
       <path class="ln" d="M12 180H208L220 195H0Z"/>
@@ -281,9 +298,11 @@ table.fix th{width:15em;font-weight:700;padding-right:16px}
       <text class="g" x="120" y="72" data-en="Webcam">웹캠</text>
       <text class="b" x="110" y="222" text-anchor="middle">Zoom</text>
       <text class="m" x="110" y="242" text-anchor="middle" data-en="Camera on · mic off">카메라 ON · 마이크 OFF</text>
-      <path class="gl" d="M192 130H292" marker-end="url(#arA)"/>
+      </g><g class="link">
+      <path class="gl" d="M192 130H292" marker-end="url(#ar)"/>
       <rect class="pb" x="215" y="118" width="54" height="24" rx="12"/>
       <text class="g" x="242" y="135" text-anchor="middle">HDMI</text>
+      </g><g class="tv">
       <text class="b" x="425" y="26" text-anchor="middle" data-en="TV (extended screen)">TV (확장 화면)</text>
       <rect class="scr" x="300" y="40" width="250" height="150" rx="6"/>
       <path class="ln" d="M425 190V206M385 206H465"/>
@@ -292,6 +311,7 @@ table.fix th{width:15em;font-weight:700;padding-right:16px}
       <text x="425" y="154" text-anchor="middle" data-en="YouTube live">유튜브 라이브</text>
       <text class="b" x="425" y="232" text-anchor="middle" data-en="YouTube live">유튜브 라이브</text>
       <text class="m" x="425" y="252" text-anchor="middle" data-en="Sound on">소리 ON</text>
+      </g>
     </svg>
     </div>
   </div>
@@ -353,8 +373,8 @@ table.fix th{width:15em;font-weight:700;padding-right:16px}
       <p class="note" data-en="※ You may also use two laptops: one connected to the TV (YouTube and Flitto), one for Zoom.">※ 노트북 2대를 사용해서 1대는 TV 연결(유튜브·플리토) / 1대는 Zoom 연결 하셔도 무방합니다.</p>
     </div>
     <div class="scroll">
-    <svg class="fig" viewBox="0 0 560 262" role="img" aria-label="노트북 한 대를 HDMI로 TV에 연결한 그림. 노트북 화면에는 Zoom, TV에는 왼쪽에 유튜브 라이브, 오른쪽에 플리토 자막이 나온다." data-en-label="One laptop connected to a TV by HDMI. Zoom is on the laptop screen. The TV shows the YouTube live stream on the left and Flitto subtitles on the right.">
-      <defs><marker id="arG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="fa" d="M0 0L10 5L0 10z"/></marker></defs>
+    <svg class="fig dia" viewBox="0 0 560 262" role="img" aria-label="노트북 한 대를 HDMI로 TV에 연결한 그림. 노트북 화면에는 Zoom, TV에는 왼쪽에 유튜브 라이브, 오른쪽에 플리토 자막이 나온다." data-en-label="One laptop connected to a TV by HDMI. Zoom is on the laptop screen. The TV shows the YouTube live stream on the left and Flitto subtitles on the right.">
+      <g class="lap">
       <text class="b" x="110" y="52" text-anchor="middle" data-en="Laptop screen">노트북 화면</text>
       <rect class="scr" x="30" y="80" width="160" height="100" rx="6"/>
       <path class="ln" d="M12 180H208L220 195H0Z"/>
@@ -367,9 +387,11 @@ table.fix th{width:15em;font-weight:700;padding-right:16px}
       <text class="g" x="120" y="72" data-en="Webcam">웹캠</text>
       <text class="b" x="110" y="222" text-anchor="middle">Zoom</text>
       <text class="m" x="110" y="242" text-anchor="middle" data-en="Camera on · mic off">카메라 ON · 마이크 OFF</text>
-      <path class="gl" d="M192 130H292" marker-end="url(#arG)"/>
+      </g><g class="link">
+      <path class="gl" d="M192 130H292" marker-end="url(#ar)"/>
       <rect class="pb" x="215" y="118" width="54" height="24" rx="12"/>
       <text class="g" x="242" y="135" text-anchor="middle">HDMI</text>
+      </g><g class="tv">
       <text class="b" x="425" y="26" text-anchor="middle" data-en="TV (extended screen)">TV (확장 화면)</text>
       <rect class="scr" x="300" y="40" width="250" height="150" rx="6"/>
       <path class="ln" d="M425 190V206M385 206H465"/>
@@ -382,6 +404,7 @@ table.fix th{width:15em;font-weight:700;padding-right:16px}
       <path class="subl" d="M480 88H532M480 102H522M480 116H528M480 138H532M480 152H516M480 166H526"/>
       <text class="b" x="425" y="232" text-anchor="middle" data-en="YouTube left · Flitto right">왼쪽 유튜브 · 오른쪽 플리토</text>
       <text class="m" x="425" y="252" text-anchor="middle" data-en="Sound on">소리 ON</text>
+      </g>
     </svg>
     </div>
   </div>
@@ -516,6 +539,18 @@ table.fix th{width:15em;font-weight:700;padding-right:16px}
 </main>
 
 <script>
+// Phones get a portrait copy of the connection drawing: laptop on top, TV below.
+document.querySelectorAll('svg.dia').forEach(d => {
+  const m = d.cloneNode(false);
+  m.setAttribute('class', 'fig dia-m');
+  m.setAttribute('viewBox', '0 0 290 522');
+  const part = (sel, t) => { const g = d.querySelector(sel).cloneNode(true); g.setAttribute('transform', t); return g.outerHTML; };
+  m.innerHTML = part('.lap', 'translate(35 -38)')
+    + '<path class="gl" d="M145 212V262" marker-end="url(#ar)"/><rect class="pb" x="118" y="222" width="54" height="24" rx="12"/><text class="g" x="145" y="239" text-anchor="middle">HDMI</text>'
+    + part('.tv', 'translate(-280 258)');
+  d.after(m);
+});
+
 // Three Zoom entry screens, built once per audience with that audience's example name.
 document.querySelectorAll('.trio').forEach(t => {
   const name = t.dataset.name;
